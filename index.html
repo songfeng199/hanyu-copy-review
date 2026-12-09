@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汉誉 · 卖点文案库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f2f1;color:#202020;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}main{max-width:780px;margin:auto;padding:18px}
+header{padding:4px 0 14px;border-bottom:2px solid #242424}.eyebrow,.meta,.toolbar,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}.eyebrow{font-weight:600;letter-spacing:.08em;font-size:13px}.count{font-variant-numeric:tabular-nums;font-weight:450;color:#525252;letter-spacing:0}h1{margin:8px 0 0;font-size:32px;line-height:1.22;letter-spacing:-.04em;overflow-wrap:anywhere}.sample{margin-left:8px;font-size:12px;font-weight:450;color:#555;letter-spacing:0;white-space:nowrap}
+.toolbar{margin-top:12px;flex-wrap:wrap}.toolbar label, .toolbar button,.toolbar select{font-size:14px}.toolbar button,.toolbar select{padding:7px 10px;background:#fff;border:1px solid #aaa;border-radius:5px;color:#202020}.toolbar button:disabled{opacity:.55}#feedback{font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:white;border:1px solid #d7d7d6;border-radius:7px;padding:10px 11px;cursor:pointer;overflow-wrap:anywhere}.card:has(.pick[aria-pressed=true]){outline:2px solid #252525;outline-offset:-2px}.card[hidden]{display:none}.meta{color:#535353;font-size:12px}.index{display:inline-block;margin-right:7px;font:650 15px/1.1 ui-monospace,monospace;color:#202020}.rank{font-size:11px;white-space:nowrap;border:1px solid #bbb;border-radius:3px;padding:1px 5px}.rank.top{background:#292929;color:#fff;border-color:#292929}
+.title,.sub,.logic,.tags{display:block}.title{font-size:21px;font-weight:700;letter-spacing:-.04em;line-height:1.24;margin:7px 0 3px}.title.long{font-size:18px}.sub{font-size:14.5px;line-height:1.35;color:#404040}.tags{display:flex;flex-wrap:wrap;gap:3px 5px;margin:8px 0}.tag{background:#f3f3f2;color:#494949;padding:1px 4px;border-radius:2px;white-space:nowrap;font-size:12px;line-height:1.4}.logic{font-size:13px;line-height:1.35;border-top:1px solid #e5e5e4;padding-top:6px;color:#444}.arrow{color:#666;margin:0 3px}footer{border-top:1px solid #999;padding:10px 0 0;flex-wrap:wrap;font-size:14px;font-weight:600}footer[hidden]{display:none}footer span{font-weight:400;color:#555;font-size:12px}
+textarea{width:100%;font:inherit}.export main{padding:14px}.export .toolbar,.export #feedback,.export textarea{display:none}.export .card{cursor:default}
+@media(max-width:510px){html:not(.export) .grid{grid-template-columns:1fr}html:not(.export) .card{padding:13px 15px}html:not(.export) .title{font-size:23px}}
+
+h1 select{font:inherit;letter-spacing:inherit;max-width:100%;color:inherit;background:transparent;border:0;padding:0 6px 2px 0;cursor:pointer}
+.pick{display:block;width:100%;padding:0;background:transparent;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}.card{cursor:default;display:flex;flex-direction:column}.card-tools{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:6px}.stars{display:flex;align-items:center}.star,.remove{border:0;background:transparent;cursor:pointer}.star{padding:0;width:29px;min-height:34px;font:23px/1 system-ui;color:#666}.star.filled{color:#222}.remove{padding:6px;color:#555;font-size:13px}.remove:hover{text-decoration:underline}.batchname{display:block;color:#666;font-size:12px;margin-bottom:4px}.toolbar{justify-content:flex-start}.toolbar #copy{margin-left:auto}
+#feedback,#storage-error{margin-top:6px;color:#555}#feedback:empty,#storage-error:empty{display:none}#empty{color:#555;text-align:center;padding:25px 0}#undo{margin-left:8px}#print-product{display:none}
+.draft-notes{display:block;margin-top:8px;padding-top:7px;border-top:1px solid #e5e5e4;font-size:13px;line-height:1.45;color:#444}.draft-notes span{display:block}.draft-notes .condition{margin-top:5px}
+.export #print-product{display:inline}.export #products,.export .card-tools,.export .batchname,.export #empty,.export #storage-error{display:none}.export .card{display:block}
+@media(max-width:510px){.star{width:36px;min-height:40px}h1 select{font-size:clamp(19px,6vw,30px)}.toolbar #copy{margin-left:0}}
+
+main{padding:clamp(16px,3vw,30px);max-width:900px}
+header{padding-bottom:18px}.grid{gap:12px}.card{padding:14px}
+.sub{font-size:1rem}.meta,.logic,.batchname,.tag,.remove{font-size:.875rem}
+.rank,.personal-note{font-size:.8125rem}.personal-note{color:#555;margin:10px 0 0}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#555 50%),linear-gradient(135deg,#555 50%,transparent 50%)!important;background-size:5px 5px,5px 5px!important;background-position:calc(100% - 13px) 54%,calc(100% - 8px) 54%!important;background-repeat:no-repeat!important}
+h1 select,.toolbar select{padding-right:26px}
+button:focus-visible,select:focus-visible{outline:2px solid #383838;outline-offset:2px}
+</style>
+<main>
+<header><div class="eyebrow">汉誉 · 卖点文案库<span class="count" id="count"></span></div><h1><select id="products" aria-label="选择产品"></select><span id="print-product"></span></h1></header>
+<div class="toolbar"><label id="batch-label">稿件 <select id="batches"></select></label><label>维度 <select id="filter"></select></label><label>我的评分 <select id="stars"><option value="">全部星级</option></select></label><button id="copy" disabled>复制选定文案</button></div>
+<div id="feedback" role="status"></div><div id="storage-error" role="alert"></div><textarea hidden id="manual" aria-label="选定文案"></textarea>
+<section class="grid" aria-label="卖点方向"></section><p hidden id="empty"></p>
+<footer>群内回复看好的方向编号<span id="vote"></span></footer>
+<p class="personal-note">评分与删除记录保存在你当前使用的浏览器中。</p>
+</main>
+<script type="application/json" id="data">{"batches":[{"product":"汉誉艾草姜黄素精油","key":"b-0edcadee6743","label":"12月7日 · 红圈选稿（待核）","directions":[{"id":1,"dimension":"成分降维与配方信任","recommendation":"主推首选","title":"不是生姜！真姜黄素","subtitle":"告别普通生姜辣肤 · 深层温润","tags":["非普通生姜","真加姜黄素","院线升级款","300ML大瓶装"],"pain":"普通生姜油千篇一律且辣肤","gain":"真姜黄素品类代差一眼拉满点击"},{"id":4,"dimension":"核心人群痛点与爽点","recommendation":"推荐首选","title":"肩颈僵硬 一推松快","subtitle":"黄金姜黄素×艾草 · 卸下沉重","tags":["久坐肩颈救星","一推顺滑不腻","真加姜黄素","300ML超值装"],"pain":"肩颈像背了石头一样发硬","gain":"8字直给“一推松快”爽感，1秒截停"},{"id":5,"dimension":"核心人群痛点与爽点","recommendation":"场景备选","title":"低头脖子酸 黄金油推开","subtitle":"草本温润沁透 · 告别僵硬发紧","tags":["低头族常备","顺滑易推开","温润不黏腻","院线大瓶装"],"pain":"刷手机脖子发紧酸胀","gain":"精准点名低头族，代入感极强"},{"id":6,"dimension":"核心人群痛点与爽点","recommendation":"女性首选","title":"腰腹易发凉 温润暖身心","subtitle":"黄金姜黄素×艾草 · 空调房常备","tags":["暖润不辣肤","女性居家常备","草本黄金油","润而不油腻"],"pain":"空调房腰腹冰凉难受","gain":"艾草+姜黄温润包裹感，女性刚需强共鸣"},{"id":7,"dimension":"核心人群痛点与爽点","recommendation":"蓝海备选","title":"久站腿发沉 一抹推松快","subtitle":"深润放松紧绷 · 轻盈无负担","tags":["运动后放松","久站党必备","丝滑不糊肤","300ML耐用装"],"pain":"下班小腿沉重发胀","gain":"细分蓝海切口，避开肩颈词激烈竞价"},{"id":9,"dimension":"手法体验与居家SPA","recommendation":"性价比首选","title":"把美容院SPA 搬回自己家","subtitle":"省下千元开背费 · 随时享推拿","tags":["院线同源配方","省钱享高端","300ML院线装","全家都能用"],"pain":"去美容院一次动辄一两百","gain":"一瓶实现居家SPA自由，极致算账爽点"},{"id":12,"dimension":"功效升维与情绪价值","recommendation":"氛围备选","title":"睡前推一推 疲惫全散开","subtitle":"自然草本艾草香 · 居家慢享SPA","tags":["自然草本香","无化学香精","深夜回血神器","温和不刺激"],"pain":"下班身体紧绷难入静","gain":"卖“草本疗愈仪式感”，提升点击情绪价值"}]},{"product":"汉誉艾草姜黄素精油","key":"b-8af677eaf456","label":"12月7日 · 首轮审稿","directions":[{"id":1,"dimension":"成分差异","rating":3,"title":"这瓶精油真有姜黄素","subtitle":"姜黄根油之外，还添加了姜黄素","tags":["添加姜黄素","姜黄根油","草本精油"],"pain":"只看品名怕挑错","gain":"成分表里有姜黄素"},{"id":2,"dimension":"成分差异","rating":3,"title":"艾叶油配姜黄根油","subtitle":"喜欢艾草，试试搭姜黄的按摩油","tags":["含艾叶油","姜黄根油","按摩精油"],"pain":"想换一种草本组合","gain":"这瓶搭的是姜黄"},{"id":3,"dimension":"肌肤感受","rating":3,"title":"草本按摩，图个温润","subtitle":"艾叶油配姜黄根油，温润肌肤","tags":["温润肌肤","草本植萃","调配型精油"],"pain":"挑按摩油在意肤感","gain":"标签写明温润肌肤"},{"id":4,"dimension":"家庭备货","rating":2,"title":"一瓶足足三百毫升","subtitle":"常在家做按摩，选大瓶装","tags":["三百毫升","大瓶常备","调配型精油"],"pain":"网购看图难估大小","gain":"单瓶容量明明白白"},{"id":5,"dimension":"品类选择","rating":2,"title":"自己配按摩油的草本款","subtitle":"家里有基础油，挑这款草本精油","tags":["调配型精油","按摩用油","添加姜黄素"],"pain":"怕把不同类型的油买混","gain":"看准调配型"},{"id":6,"dimension":"包装选择","rating":2,"title":"琥珀棕瓶不透光","subtitle":"三百毫升精油装在深棕瓶里","tags":["不透光瓶","琥珀棕色","金色旋盖"],"pain":"介意精油装在透明瓶里","gain":"可选深棕瓶身"},{"id":7,"dimension":"门店采购","rating":2,"title":"店里添款草本按摩油","subtitle":"艾叶和姜黄，客人一听就懂","tags":["草本按摩","艾叶姜黄","三百毫升"],"pain":"想给店里添个草本选项","gain":"两种草本好介绍"},{"id":8,"dimension":"家庭场景","rating":2,"title":"周末在家约场草本按摩","subtitle":"晚饭后，一家人轮流按按肩","tags":["居家按摩","草本植萃","调配型精油"],"pain":"一家人难凑空一起出门","gain":"周末在家也能约"},{"id":9,"dimension":"送礼场景","rating":1,"title":"送给爱配精油的人","subtitle":"挑一瓶有姜黄素的草本款","tags":["草本精油","添加姜黄素","棕瓶金盖"],"pain":"给按摩爱好者挑礼难","gain":"顺着配油爱好选"},{"id":10,"dimension":"包装选择","rating":1,"title":"偏爱旋盖就选这瓶","subtitle":"金色旋盖，不带泵头和滴管","tags":["金色旋盖","无泵瓶口","圆肩瓶身"],"pain":"买前看不清瓶口样式","gain":"确认是旋盖款"},{"id":11,"dimension":"外观偏好","rating":1,"title":"把艾草姜黄画上瓶","subtitle":"米白瓶签上能看见草叶和根茎","tags":["草本插画","米白瓶签","棕瓶金盖"],"pain":"不爱台面上花哨的包装","gain":"米白草本图案耐看"},{"id":12,"dimension":"标签信息","rating":1,"title":"批号期限都在瓶上","subtitle":"收货就能核对限期使用日期","tags":["批号可查","日期可核","三百毫升"],"pain":"担心收货后找不到期限","gain":"瓶身就有日期信息"}]},{"product":"汉誉艾草姜黄素精油","key":"b-498cfd27714b","label":"12月5日 · 历史圈选","directions":[{"id":1,"dimension":"历史圈选","title":"浴后私享 · 全身油养","subtitle":"艾草姜黄素按摩精油｜草本植萃，温润肌肤"},{"id":4,"dimension":"历史圈选","title":"草本开背，选艾草配姜黄","subtitle":"艾叶油 × 姜黄根油 × 姜黄素"},{"id":7,"dimension":"历史圈选","title":"晚间私享 · 肩背油养","subtitle":"艾草姜黄素按摩精油｜草本植萃，温润肌肤"},{"id":8,"dimension":"历史圈选","title":"出浴后，做一场全身精油护理"},{"id":15,"dimension":"历史圈选","title":"浴后私享 · 艾草姜黄油养","subtitle":"草本按摩精油，温润全身肌肤"},{"id":24,"dimension":"历史圈选","title":"给爸妈的晚间按摩，添一味姜黄"}]},{"product":"七子白当归手工养肤皂","key":"b-5297106902d0","label":"V1.4 · 历史内测主标","directions":[{"id":1,"dimension":"历史内测","title":"七子白千年「养颜方」 洗出红润好气色"},{"id":2,"dimension":"历史内测","title":"1洗带走黄·干·纹·糙"},{"id":3,"dimension":"历史内测","title":"每次洁面都像经历一场“草本Spa”"},{"id":4,"dimension":"历史内测","title":"不止‘表面’洁面 更是‘养颜’底气"},{"id":5,"dimension":"历史内测","title":"千次“验证”熟龄“良方”"}]},{"product":"卸妆油","key":"b-8de1ccfb6fb1","label":"2026-12-07 · Neon 独立选题原稿（待核）","directions":[{"id":1,"dimension":"防水浓妆","title":"浓妆一瓶卸 眼唇不用分","subtitle":"（防水睫毛口红 一揉就化）","reason":"防水浓妆与眼唇想一瓶通卸，省去另买眼唇卸的麻烦","condition":"待核：该款实测可卸防水睫毛膏与成膜唇釉，且经眼周温和验证、正常使用不易糊眼刺痛"},{"id":2,"dimension":"冬季肤感","title":"冬天卸完 脸不发紧","subtitle":"（冲净留润 干皮冷天不拔干）","reason":"冬季冷风暖气下皮肤易干，怕卸完妆脸发紧起皮（冬季痛点）","condition":"待核：该款属偏润养油脂体系，干皮冬季实测冲净后无明显紧绷拔干感"},{"id":3,"dimension":"油皮肤感","title":"油皮敢用 不闷闭口","subtitle":"（水感轻薄油 洗后清爽不挂油）","reason":"油皮、混油担心用油糊毛孔、闷闭口，需要轻薄水感肤感","condition":"待核：该款为低粘水感质地，配方避开高致痘风险油脂，经油皮实测不易闷闭口、冲后无厚重油膜"},{"id":4,"dimension":"免棉卸妆","title":"免化妆棉 不擦红脸","subtitle":"（掌心轻揉卸妆 少拉扯更温和）","reason":"脆弱敏感肌怕卸妆水配化妆棉反复擦拭拉扯泛红，改用免棉手揉","condition":"待核：该款揉搓顺滑具缓冲感、无需配化妆棉，且配方温和低刺激，适配敏感肌"},{"id":5,"dimension":"浴室场景","title":"洗澡顺手卸 湿手也能用","subtitle":"（冷天免去洗手台干搓 淋浴直接卸）","reason":"冬天不想在冷洗手台干手干脸单独卸妆，希望进浴室洗澡顺手卸（冬季场景）","condition":"待核：该款具备湿手可用配方设计，手脸沾水不提前乳化失效，仍能保持正常溶妆力"},{"id":6,"dimension":"鼻翼清洁","title":"卸妆顺带 揉清鼻头油垢","subtitle":"（以油溶油 打圈软化毛孔浮油）","reason":"鼻翼易出油积垢，希望日常卸妆时顺带以油溶油揉清毛孔表层油垢","condition":"待核：该款油脂延展性适合短时打圈按摩，可辅助溶解鼻翼表层油脂污垢（不作为祛黑头功效宣称）"},{"id":7,"dimension":"日用成本","title":"大瓶卸防晒 按泵不心疼","subtitle":"（日常淡妆高频用 足量不费钱）","reason":"天天只涂防晒或素颜霜的高频消耗党，在意单次成本、怕贵了不敢足量用","condition":"待核：该款为大容量规格且具单毫升性价比优势，配按压泵头，可轻松卸净日常防晒与淡妆"},{"id":8,"dimension":"差旅便携","title":"塞包不漏油 差旅随手带","subtitle":"（便携小包装 出门不将就卸妆巾）","reason":"出差、旅游或返乡嫌正装重且泵头易漏油弄脏包，需要防漏便携装","condition":"待核：该款为次抛、独立小袋或带防漏锁扣的便携小瓶装，经倒置挤压验证不易渗漏"}]}]}</script>
+<!--LIBRARY_ENTRY-->
+<script>
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId('data').textContent);
+const batches = data.batches || [{...data,key:'single',label:'本次审稿'}];
+const products = byId('products'), batch = byId('batches'), dimension = byId('filter'), stars = byId('stars');
+const grid = document.querySelector('.grid'), copy = byId('copy'), feedback = byId('feedback');
+const selected = new Set();
+let cards = [], lastRemoved = null;
+const exporting = new URLSearchParams(location.search).has('print');
+if (exporting) document.documentElement.classList.add('export');
+const number = id => String(id).padStart(2,'0');
+const prefix = 'pdd-copy-library:v1:'+location.pathname+':';
+function identity(product,row) {
+  return prefix + JSON.stringify([product,row.title,row.subtitle || '',row.tags || []]);
+}
+function node(tag,className,text) {
+  const el=document.createElement(tag);if(className)el.className=className;
+  if(text!==undefined)el.textContent=text;
+  return el;
+}
+function button(cls,text){const el=node('button',cls,text);el.type='button';return el;}
+function read(key) {
+  if(exporting)return {stars:0,deleted:false};
+  try {return JSON.parse(localStorage.getItem(key)) || {stars:0,deleted:false};}
+  catch {byId('storage-error').textContent='当前浏览器无法读取此文案的保存记录。';return {stars:0,deleted:false};}
+}
+function write(key,change) {
+  try {localStorage.setItem(key,JSON.stringify({...read(key),...change}));return true;}
+  catch {byId('storage-error').textContent='浏览器未能保存这次修改，请打开允许本地储存的窗口再试。';return false;}
+}
+function clearMessage(){feedback.replaceChildren();byId('manual').hidden=true;}
+function sync() {
+  const visible=[];
+  for(const card of cards){
+    const mark=read(card.key);
+    const hidden=mark.deleted || (dimension.value && dimension.value!==card.row.dimension) ||
+      (stars.value!=='' && Number(stars.value)!==mark.stars);
+    card.el.hidden=Boolean(hidden);
+    if(!hidden)visible.push(card);
+    if(mark.deleted)selected.delete(card.key);
+    card.pick.setAttribute('aria-pressed',String(selected.has(card.key)));
+    card.starButtons.forEach((b,i)=>{
+      b.classList.toggle('filled',i<mark.stars);b.textContent=i<mark.stars?'★':'☆';
+      b.setAttribute('aria-pressed',String(i+1===mark.stars));
+    });
+  }
+  byId('count').textContent=visible.length+(exporting?' 个投票方向':' 条文案');
+  copy.disabled=!selected.size;copy.textContent=selected.size?'复制选定文案（'+selected.size+'）':'复制选定文案';
+  byId('empty').hidden=visible.length>0;
+  byId('empty').textContent=dimension.value || stars.value!==''?'没有符合筛选条件的文案。':'该产品暂无留存文案。';
+  document.querySelector('footer').hidden=!visible.length;
+  byId('vote').textContent='可多选，例如 '+visible.slice(0,2).map(c=>c.ref).join('、');
+}
+function buildCard(row,source,mixed) {
+  const key=identity(source.product,row);
+  const el=node('article','card'),pick=button('pick'),meta=node('span','meta'),group=node('span');
+  const num=number(row.id);
+  const ref=mixed?source.label+' '+num:num;
+  if(mixed)pick.append(node('span','batchname',source.label));
+  group.append(node('span','index',num),row.dimension || '');
+  meta.append(group);
+  const rank=row.recommendation || ['','备选','推荐','首选'][row.rating];
+  if(rank)meta.append(node('span','rank'+(row.rating===3?' top':''),rank));
+  pick.append(meta,node('span','title'+([...row.title].length>10?' long':''),row.title));
+  if(row.subtitle)pick.append(node('span','sub',row.subtitle));
+  if(row.tags?.length){
+    const tags=node('span','tags');for(const tag of row.tags)tags.append(node('span','tag',tag));pick.append(tags);
+  }
+  if(row.pain && row.gain){const logic=node('span','logic');logic.append(row.pain,node('span','arrow','→'),row.gain);pick.append(logic);}
+  if(row.reason || row.condition){
+    const notes=node('span','draft-notes');
+    if(row.reason)notes.append(node('span','reason','购买理由｜'+row.reason));
+    if(row.condition)notes.append(node('span','condition',row.condition));
+    pick.append(notes);
+  }
+  pick.onclick=()=>{if(selected.has(key))selected.delete(key);else selected.add(key);clearMessage();sync();};
+  const tools=node('div','card-tools'), groupStars=node('div','stars');
+  groupStars.setAttribute('role','group');groupStars.setAttribute('aria-label','我的评分');
+  const starButtons=[];
+  for(let n=1;n<=5;n++){
+    const b=button('star','☆');
+    b.title=n+' 星，再点清除';b.setAttribute('aria-label',row.title+'，评 '+n+' 星');
+    b.onclick=()=>{if(write(key,{stars:read(key).stars===n?0:n})){clearMessage();sync();}};
+    groupStars.append(b);starButtons.push(b);
+  }
+  const remove=button('remove','删除');
+  remove.setAttribute('aria-label','删除「'+row.title+'」');
+  remove.onclick=()=>{
+    if(!write(key,{deleted:true}))return;
+    selected.delete(key);lastRemoved=key;clearMessage();sync();
+    const undo=button('','撤销');undo.id='undo';
+    undo.onclick=()=>{if(lastRemoved && write(lastRemoved,{deleted:false})){lastRemoved=null;clearMessage();sync();}};
+    feedback.append('已删除「'+row.title+'」',undo);undo.focus();
+  };
+  tools.append(groupStars,remove);el.append(pick,tools);grid.append(el);
+  return {key,row,ref,el,pick,starButtons};
+}
+function showBatch() {
+  selected.clear();lastRemoved=null;clearMessage();grid.replaceChildren();cards=[];
+  const sources=batches.filter(b=>b.product===products.value && (!batch.value || b.key===batch.value));
+  const seen=new Set();
+  for(const source of sources)for(const row of source.directions){
+    const key=identity(source.product,row);if(seen.has(key))continue;
+    seen.add(key);cards.push(buildCard(row,source,sources.length>1));
+  }
+  dimension.replaceChildren(new Option('全部方向',''));
+  for(const dim of new Set(cards.map(c=>c.row.dimension).filter(Boolean)))dimension.add(new Option(dim,dim));
+  stars.value='';sync();
+}
+function showProduct(preferred) {
+  const sources=batches.filter(b=>b.product===products.value);
+  batch.replaceChildren(new Option('全部留存',''));for(const b of sources)batch.add(new Option(b.label,b.key));
+  batch.value=sources.some(b=>b.key===preferred)?preferred:'';
+  byId('batch-label').hidden=sources.length<2;
+  const label=products.selectedOptions[0]?.textContent || "文案库";
+  document.title=label+' · 卖点审稿单';byId('print-product').textContent=label;
+  showBatch();
+}
+for(const b of batches)if(![...products.options].some(o=>o.value===b.product))products.add(new Option(b.product+(b.sample?'（虚构样张）':''),b.product));
+for(let n=5;n>=0;n--)stars.add(new Option(n?n+' 星':'未评分',String(n)));
+function openEntry(){
+  const params=new URLSearchParams(location.hash.slice(1)), product=params.get('product');
+  if([...products.options].some(o=>o.value===product))products.value=product;
+  showProduct(params.get('batch'));
+}
+products.onchange=()=>{if(data.batches)history.replaceState(null,'','#'+new URLSearchParams({product:products.value}));showProduct();};
+batch.onchange=()=>{if(data.batches)history.replaceState(null,'','#'+new URLSearchParams({product:products.value,batch:batch.value}));showBatch();};
+dimension.onchange=stars.onchange=()=>{clearMessage();sync();};
+window.addEventListener('hashchange',openEntry);
+window.addEventListener('storage',e=>{if(e.key===null || e.key.startsWith(prefix))sync();});
+openEntry();
+copy.onclick=async()=>{
+  const lines=cards.filter(c=>selected.has(c.key)).map(({ref,row})=>[
+    ref+' '+row.title,row.subtitle,row.tags?.join(' · '),row.reason && '购买理由｜'+row.reason,row.condition
+  ].filter(Boolean).join('\n'));
+  const text=[products.selectedOptions[0].textContent,...lines].join('\n\n');
+  let ok=false;
+  try {await navigator.clipboard.writeText(text);ok=true;} catch {
+    const area=byId('manual');area.value=text;area.hidden=false;area.focus();area.select();
+    try {ok=document.execCommand('copy');} catch {}
+    area.hidden=ok;
+  }
+  feedback.textContent=ok?'选定文案已复制':'请复制下方已选中的文案';
+};
+</script>
+</html>
